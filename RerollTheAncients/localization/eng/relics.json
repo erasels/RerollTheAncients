@@ -12,7 +12,7 @@
   "REROLLTHEANCIENTS-FALTERING_STRENGTH.description": "At the start of your next combat, lose [blue]1[/blue] Strength.",
   "REROLLTHEANCIENTS-FALTERING_STRENGTH.flavor": "A LITTLE FIGHT BETWEEN FRIENDS!!!",
   "REROLLTHEANCIENTS-DISCARDED_FIND.title": "Discarded Find",
-  "REROLLTHEANCIENTS-DISCARDED_FIND.description": "Add a random card from the [yellow]Trash Heap[/yellow] to your deck.",
+  "REROLLTHEANCIENTS-DISCARDED_FIND.description": "Add a random card from the [gold]Trash Heap[/gold] to your deck.",
   "REROLLTHEANCIENTS-DISCARDED_FIND.flavor": "... It sucks.",
   "REROLLTHEANCIENTS-INTENSE_CURIOSITY.title": "Intense Curiosity",
   "REROLLTHEANCIENTS-INTENSE_CURIOSITY.description": "You must take a card from your next [blue]{Rewards}[/blue] card {Rewards:plural:reward|rewards}.",

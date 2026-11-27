@@ -1,11 +1,11 @@
 using BaseLib.Abstracts;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Players;
-using MegaCrit.Sts2.Core.Rewards;
-using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models.RelicPools;
+using MegaCrit.Sts2.Core.Rewards;
+using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Saves.Runs;
 
 namespace RerollTheAncients.RerollTheAncientsCode.Relics;
@@ -14,13 +14,12 @@ namespace RerollTheAncients.RerollTheAncientsCode.Relics;
 [Pool(typeof(EventRelicPool))]
 public sealed class LastCoin : CustomRelicModel
 {
+    // Zero while waiting, then the floor whose combat reward is capped.
+    private int _rewardFloor;
     public override RelicRarity Rarity => RelicRarity.Event;
     public override string PackedIconPath => ImageHelper.GetImagePath("ui/run_history/nonupeipe.png");
     protected override string PackedIconOutlinePath => ImageHelper.GetImagePath("ui/run_history/nonupeipe_outline.png");
     protected override string BigIconPath => PackedIconPath;
-
-    // Zero while waiting, then the floor whose combat reward is capped.
-    private int _rewardFloor;
 
     [SavedProperty]
     public int RewardFloor
@@ -49,6 +48,7 @@ public sealed class LastCoin : CustomRelicModel
             RewardFloor = Owner.RunState.TotalFloor;
             Flash();
         }
+
         return Task.CompletedTask;
     }
 

@@ -1,14 +1,14 @@
 using BaseLib.Abstracts;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.RelicPools;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Saves.Runs;
-using MegaCrit.Sts2.Core.Entities.Relics;
-using MegaCrit.Sts2.Core.Helpers;
-using MegaCrit.Sts2.Core.Models.RelicPools;
 
 namespace RerollTheAncients.RerollTheAncientsCode.Relics;
 
@@ -32,13 +32,13 @@ public sealed class UninvitedWhisper : CustomRelicModel
     // Bit of a hack to call Earring code in case the logic gets changed in the future.
     public override async Task AfterAutoPrePlayPhaseEnteredLate(PlayerChoiceContext choiceContext, Player player)
     {
-        if (Spent || player != Owner || player.PlayerCombatState!.TurnNumber != 1) 
+        if (Spent || player != Owner || player.PlayerCombatState!.TurnNumber != 1)
             return;
 
         Flash();
         Spent = true;
         // No need to execute the logic if Earring is already present somehow.
-        if (Owner.GetRelic<WhisperingEarring>() is { IsMelted: false }) 
+        if (Owner.GetRelic<WhisperingEarring>() is { IsMelted: false })
             return;
 
         var earring = ModelDb.Relic<WhisperingEarring>().ToMutable();
