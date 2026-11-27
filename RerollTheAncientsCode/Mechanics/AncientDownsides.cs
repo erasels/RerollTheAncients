@@ -37,6 +37,12 @@ public static class AncientDownsides
         [ModelDb.GetId<Tanx>()] = new AncientDownside(
             () => ModelDb.Relic<FalteringStrength>().Description.GetFormattedText(),
             player => RelicCmd.Obtain<FalteringStrength>(player)),
+        [ModelDb.GetId<Vakuu>()] = new AncientDownside(
+            () => ModelDb.Relic<UninvitedWhisper>().Description.GetFormattedText(),
+            player => RelicCmd.Obtain<UninvitedWhisper>(player)),
+        [ModelDb.GetId<Vakuu>()] = new AncientDownside(
+            () => ModelDb.Relic<UninvitedWhisper>().Description.GetFormattedText(),
+            player => RelicCmd.Obtain<UninvitedWhisper>(player)),
         // Orobas
         [ModelDb.GetId<Orobas>()] = new AncientDownside(
             () => new LocString("static_hover_tips", "REROLL_THE_ANCIENTS-OROBAS.description").GetFormattedText(),
