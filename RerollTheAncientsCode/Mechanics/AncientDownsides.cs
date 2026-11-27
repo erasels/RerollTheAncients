@@ -40,8 +40,8 @@ public static class AncientDownsides
             () => ModelDb.Relic<UninvitedWhisper>().Description.GetFormattedText(),
             player => RelicCmd.Obtain<UninvitedWhisper>(player)),
         
-        // Pael
-        [ModelDb.GetId<Pael>()] = new AncientDownside(
+        // Tezcatara
+        [ModelDb.GetId<Tezcatara>()] = new AncientDownside(
             () => ModelDb.Relic<WaxSeal>().Description.GetFormattedText(),
             player => RelicCmd.Obtain<WaxSeal>(player)),
 

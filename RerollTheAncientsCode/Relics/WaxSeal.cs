@@ -13,7 +13,7 @@ using MegaCrit.Sts2.Core.Saves.Runs;
 
 namespace RerollTheAncients.RerollTheAncientsCode.Relics;
 
-// Pael downside (I know melting is actually a Tez thing, but it fits)
+// Tezcatara downside
 [Pool(typeof(EventRelicPool))]
 public sealed class WaxSeal : CustomRelicModel
 {
@@ -26,8 +26,8 @@ public sealed class WaxSeal : CustomRelicModel
     }
 
     public override RelicRarity Rarity => RelicRarity.Event;
-    public override string PackedIconPath => ImageHelper.GetImagePath("ui/run_history/pael.png");
-    protected override string PackedIconOutlinePath => ImageHelper.GetImagePath("ui/run_history/pael_outline.png");
+    public override string PackedIconPath => ImageHelper.GetImagePath("ui/run_history/tezcatara.png");
+    protected override string PackedIconOutlinePath => ImageHelper.GetImagePath("ui/run_history/tezcatara_outline.png");
     protected override string BigIconPath => PackedIconPath;
 
     public override bool IsUsedUp => Spent;

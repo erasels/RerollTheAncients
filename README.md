@@ -1,4 +1,4 @@
-﻿# Reroll the Ancient
+# Reroll the Ancient
 
 This mod basically allows rerolling to a new ancient once per act. When an ancient is rerolled they give you a small downside because you made them angry >:(
 
@@ -9,4 +9,4 @@ This mod basically allows rerolling to a new ancient once per act. When an ancie
 - Darv: Obtain a random Trash Heap card.
 - Vakuu: The first turn of the next combat is played for you.
 - Nonupeipe: Your next combat drops only 1 Gold for you.
-- Pael: The next Common, Uncommon, or Rare relic you claim as a reward is made of wax. It melts after 3 combats.
+- Tezcatara: The next Common, Uncommon, or Rare relic you claim as a reward is made of wax. It melts after 3 combats.
