@@ -1,4 +1,7 @@
 {
+  "REROLLTHEANCIENTS-STICKY_RESIDUE.title": "Sticky Residue",
+  "REROLLTHEANCIENTS-STICKY_RESIDUE.description": "Enchant a random non-Basic card that grants [gold]Block[/gold] with [purple]Goopy[/purple].",
+  "REROLLTHEANCIENTS-STICKY_RESIDUE.flavor": "You wipe your hands. Now both are sticky.",
   "REROLLTHEANCIENTS-LAST_COIN.title": "Last Coin",
   "REROLLTHEANCIENTS-LAST_COIN.description": "Your next combat drops only [blue]1[/blue] Gold for you.",
   "REROLLTHEANCIENTS-LAST_COIN.flavor": "You count it twice. Still one.",

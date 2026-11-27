@@ -23,39 +23,43 @@ public sealed class AncientDownside(Func<string> describe, Func<Player, Task> ap
 
 public static class AncientDownsides
 {
+    // List of base game ancients.
     private static readonly Dictionary<ModelId, AncientDownside> Downsides = new()
     {
         // Darv
         [ModelDb.GetId<Darv>()] = new AncientDownside(
             () => ModelDb.Relic<DiscardedFind>().Description.GetFormattedText(),
-            player => RelicCmd.Obtain<DiscardedFind>(player)),
+            RelicCmd.Obtain<DiscardedFind>),
 
         // Tanx
         [ModelDb.GetId<Tanx>()] = new AncientDownside(
             () => ModelDb.Relic<FalteringStrength>().Description.GetFormattedText(),
-            player => RelicCmd.Obtain<FalteringStrength>(player)),
+            RelicCmd.Obtain<FalteringStrength>),
         
         // Vakuu
         [ModelDb.GetId<Vakuu>()] = new AncientDownside(
             () => ModelDb.Relic<UninvitedWhisper>().Description.GetFormattedText(),
-            player => RelicCmd.Obtain<UninvitedWhisper>(player)),
+            RelicCmd.Obtain<UninvitedWhisper>),
         
+        // Pael
+        [ModelDb.GetId<Pael>()] = new AncientDownside(
+            () => ModelDb.Relic<StickyResidue>().Description.GetFormattedText(),
+            RelicCmd.Obtain<StickyResidue>),
+
         // Tezcatara
         [ModelDb.GetId<Tezcatara>()] = new AncientDownside(
             () => ModelDb.Relic<WaxSeal>().Description.GetFormattedText(),
-            player => RelicCmd.Obtain<WaxSeal>(player)),
+            RelicCmd.Obtain<WaxSeal>),
 
         // Nonupeipe
         [ModelDb.GetId<Nonupeipe>()] = new AncientDownside(
             () => ModelDb.Relic<LastCoin>().Description.GetFormattedText(),
-            player => RelicCmd.Obtain<LastCoin>(player)),
+            RelicCmd.Obtain<LastCoin>),
 
         // Orobas
         [ModelDb.GetId<Orobas>()] = new AncientDownside(
             () => new LocString("static_hover_tips", "REROLL_THE_ANCIENTS-OROBAS.description").GetFormattedText(),
             IntenseCuriosity.Obtain)
-        
-        // Add more here
     };
 
     /// <summary>Register by the ancient's event model ID. For other mods.</summary>
