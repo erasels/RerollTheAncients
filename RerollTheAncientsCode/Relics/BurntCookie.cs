@@ -32,12 +32,13 @@ public sealed class BurntCookie : CustomRelicModel
         Flash();
         Spent = true;
         var candidates = Owner.PlayerCombatState!.AllCards.Where(card => card.IsUpgraded).ToList();
-        for (int i = 0; i < 3 && candidates.Count > 0; i++)
+        for (var i = 0; i < 3 && candidates.Count > 0; i++)
         {
-            int index = Owner.RunState.Rng.CombatCardSelection.NextInt(candidates.Count);
+            var index = Owner.RunState.Rng.CombatCardSelection.NextInt(candidates.Count);
             CardCmd.Downgrade(candidates[index]);
             candidates.RemoveAt(index);
         }
+
         return Task.CompletedTask;
     }
 }

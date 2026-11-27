@@ -6,7 +6,7 @@ This mod basically allows rerolling to a new ancient once per act. When an ancie
 - Default: If not defined for an ancient you just get the Guilty curse.
 - Orobas: You must pick a card for the next 2 card rewards.
 - Tanx: At the start of the next combat, lose 1 Strength.
-- Darv: Obtain a random Trash Heap card.
+- Darv: Enchant one random card with Encumbered. It deals 1 less damage and gains 1 less Block.
 - Vakuu: The first turn of the next combat is played for you.
 - Nonupeipe: Your next combat drops only 1 Gold for you.
 - Tezcatara: Downgrades up to 3 random upgraded cards for your next combat.
@@ -15,3 +15,4 @@ This mod basically allows rerolling to a new ancient once per act. When an ancie
 ## Deprecated
 
 - Wax Seal turned your next Common, Uncommon, or Rare relic reward into wax that melted after 3 combats. Was added in [8cfa29d](https://github.com/erasels/RerollTheAncients/commit/8cfa29d).
+- Discarded Find added a random Trash Heap card to your deck. It was added in [5b9ba6d](https://github.com/erasels/RerollTheAncients/commit/5b9ba6d).

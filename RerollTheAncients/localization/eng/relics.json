@@ -1,4 +1,7 @@
 {
+  "REROLLTHEANCIENTS-DEAD_WEIGHT.title": "Dead Weight",
+  "REROLLTHEANCIENTS-DEAD_WEIGHT.description": "Enchant a random card with [purple]Encumbered[/purple].",
+  "REROLLTHEANCIENTS-DEAD_WEIGHT.flavor": "Darv offloaded this on you.",
   "REROLLTHEANCIENTS-STICKY_RESIDUE.title": "Sticky Residue",
   "REROLLTHEANCIENTS-STICKY_RESIDUE.description": "Enchant a random non-Basic card that grants [gold]Block[/gold] with [purple]Goopy[/purple].",
   "REROLLTHEANCIENTS-STICKY_RESIDUE.flavor": "You wipe your hands. Now both are sticky.",
@@ -14,9 +17,6 @@
   "REROLLTHEANCIENTS-FALTERING_STRENGTH.title": "Faltering Strength",
   "REROLLTHEANCIENTS-FALTERING_STRENGTH.description": "At the start of your next combat, lose [blue]1[/blue] Strength.",
   "REROLLTHEANCIENTS-FALTERING_STRENGTH.flavor": "A LITTLE FIGHT BETWEEN FRIENDS!!!",
-  "REROLLTHEANCIENTS-DISCARDED_FIND.title": "Discarded Find",
-  "REROLLTHEANCIENTS-DISCARDED_FIND.description": "Add a random card from the [gold]Trash Heap[/gold] to your deck.",
-  "REROLLTHEANCIENTS-DISCARDED_FIND.flavor": "... It sucks.",
   "REROLLTHEANCIENTS-INTENSE_CURIOSITY.title": "Intense Curiosity",
   "REROLLTHEANCIENTS-INTENSE_CURIOSITY.description": "You must take a card from your next [blue]{Rewards}[/blue] card {Rewards:plural:reward|rewards}.",
   "REROLLTHEANCIENTS-INTENSE_CURIOSITY.flavor": "Orobas still wants to know what you'll choose."

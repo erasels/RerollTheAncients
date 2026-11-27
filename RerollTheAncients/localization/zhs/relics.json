@@ -1,4 +1,7 @@
 {
+  "REROLLTHEANCIENTS-DEAD_WEIGHT.title": "累赘",
+  "REROLLTHEANCIENTS-DEAD_WEIGHT.description": "随机使一张能造成伤害或获得[gold]格挡[/gold]的牌获得[purple]负重[/purple]附魔。",
+  "REROLLTHEANCIENTS-DEAD_WEIGHT.flavor": "达弗说，这东西总有一天用得上。",
   "REROLLTHEANCIENTS-STICKY_RESIDUE.title": "黏液残渍",
   "REROLLTHEANCIENTS-STICKY_RESIDUE.description": "随机使一张能获得[gold]格挡[/gold]的非基础牌获得[purple]黏糊[/purple]附魔。",
   "REROLLTHEANCIENTS-STICKY_RESIDUE.flavor": "你擦了擦手。现在两只手都黏糊糊的。",
@@ -12,8 +15,6 @@
   "REROLLTHEANCIENTS-UNINVITED_WHISPER.description": "下一场战斗中，瓦库会替你打出第一回合。",
   "REROLLTHEANCIENTS-FALTERING_STRENGTH.title": "力不从心",
   "REROLLTHEANCIENTS-FALTERING_STRENGTH.description": "在下一场战斗开始时，失去[blue]1[/blue]点力量。",
-  "REROLLTHEANCIENTS-DISCARDED_FIND.title": "废弃的宝贝",
-  "REROLLTHEANCIENTS-DISCARDED_FIND.description": "将一张来自垃圾堆的随机牌加入你的牌组。",
   "REROLLTHEANCIENTS-INTENSE_CURIOSITY.title": "强烈的好奇心",
   "REROLLTHEANCIENTS-INTENSE_CURIOSITY.description": "接下来的[blue]{Rewards}[/blue]次卡牌奖励中，你每次都必须选择一张牌。",
   "REROLLTHEANCIENTS-INTENSE_CURIOSITY.flavor": "欧洛巴斯仍想知道你会怎么选。"

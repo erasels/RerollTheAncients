@@ -28,8 +28,8 @@ public static class AncientDownsides
     {
         // Darv
         [ModelDb.GetId<Darv>()] = new AncientDownside(
-            () => ModelDb.Relic<DiscardedFind>().Description.GetFormattedText(),
-            RelicCmd.Obtain<DiscardedFind>),
+            () => ModelDb.Relic<DeadWeight>().Description.GetFormattedText(),
+            RelicCmd.Obtain<DeadWeight>),
 
         // Tanx
         [ModelDb.GetId<Tanx>()] = new AncientDownside(
