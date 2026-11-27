@@ -3,7 +3,6 @@ using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Modding;
-using RerollTheAncients.RerollTheAncientsCode.Relics;
 using Logger = MegaCrit.Sts2.Core.Logging.Logger;
 
 namespace RerollTheAncients.RerollTheAncientsCode;
@@ -18,7 +17,6 @@ public partial class MainFile : Node
 
     public static void Initialize()
     {
-        WaxSeal.RegisterSaveField();
         var assembly = Assembly.GetExecutingAssembly();
 
         //If you want to use scripts defined in your mod for Godot scenes, uncomment the following line.

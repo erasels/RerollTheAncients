@@ -9,5 +9,9 @@ This mod basically allows rerolling to a new ancient once per act. When an ancie
 - Darv: Obtain a random Trash Heap card.
 - Vakuu: The first turn of the next combat is played for you.
 - Nonupeipe: Your next combat drops only 1 Gold for you.
-- Tezcatara: The next Common, Uncommon, or Rare relic you claim as a reward is made of wax. It melts after 3 combats.
+- Tezcatara: Downgrades up to 3 random upgraded cards for your next combat.
 - Pael: Enchant a random non-Basic card that grants Block with Goopy.
+
+## Deprecated
+
+- Wax Seal turned your next Common, Uncommon, or Rare relic reward into wax that melted after 3 combats. Was added in [8cfa29d](https://github.com/erasels/RerollTheAncients/commit/8cfa29d).

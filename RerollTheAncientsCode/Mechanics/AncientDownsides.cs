@@ -48,8 +48,8 @@ public static class AncientDownsides
 
         // Tezcatara
         [ModelDb.GetId<Tezcatara>()] = new AncientDownside(
-            () => ModelDb.Relic<WaxSeal>().Description.GetFormattedText(),
-            RelicCmd.Obtain<WaxSeal>),
+            () => ModelDb.Relic<BurntCookie>().Description.GetFormattedText(),
+            RelicCmd.Obtain<BurntCookie>),
 
         // Nonupeipe
         [ModelDb.GetId<Nonupeipe>()] = new AncientDownside(
