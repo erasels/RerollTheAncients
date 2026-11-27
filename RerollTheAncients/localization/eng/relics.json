@@ -1,4 +1,7 @@
 {
+  "REROLLTHEANCIENTS-LAST_COIN.title": "Last Coin",
+  "REROLLTHEANCIENTS-LAST_COIN.description": "Your next combat drops only [blue]1[/blue] Gold for you.",
+  "REROLLTHEANCIENTS-LAST_COIN.flavor": "You count it twice. Still one.",
   "REROLLTHEANCIENTS-WAX_SEAL.title": "Wax Seal",
   "REROLLTHEANCIENTS-WAX_SEAL.description": "The next Common, Uncommon, or Rare relic you claim as a reward is made of wax. It melts after [blue]3[/blue] combats.",
   "REROLLTHEANCIENTS-WAX_SEAL.flavor": "The seal outlasts the gift.",

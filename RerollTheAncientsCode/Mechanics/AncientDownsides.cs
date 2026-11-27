@@ -45,6 +45,11 @@ public static class AncientDownsides
             () => ModelDb.Relic<WaxSeal>().Description.GetFormattedText(),
             player => RelicCmd.Obtain<WaxSeal>(player)),
 
+        // Nonupeipe
+        [ModelDb.GetId<Nonupeipe>()] = new AncientDownside(
+            () => ModelDb.Relic<LastCoin>().Description.GetFormattedText(),
+            player => RelicCmd.Obtain<LastCoin>(player)),
+
         // Orobas
         [ModelDb.GetId<Orobas>()] = new AncientDownside(
             () => new LocString("static_hover_tips", "REROLL_THE_ANCIENTS-OROBAS.description").GetFormattedText(),

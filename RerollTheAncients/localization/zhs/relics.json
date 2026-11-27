@@ -1,4 +1,7 @@
 {
+  "REROLLTHEANCIENTS-LAST_COIN.title": "最后一枚硬币",
+  "REROLLTHEANCIENTS-LAST_COIN.description": "下一场战斗只会为你掉落[blue]1[/blue]枚金币。",
+  "REROLLTHEANCIENTS-LAST_COIN.flavor": "你又数了一遍。还是一枚。",
   "REROLLTHEANCIENTS-WAX_SEAL.title": "蜡封",
   "REROLLTHEANCIENTS-WAX_SEAL.description": "你领取的下一件普通、罕见或稀有遗物奖励将由蜡制成，在[blue]3[/blue]场战斗后熔化。",
   "REROLLTHEANCIENTS-WAX_SEAL.flavor": "礼物早已熔化，封印却仍在。",
