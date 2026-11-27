@@ -5,3 +5,6 @@ This mod basically allows rerolling to a new ancient once per act. When an ancie
 ## Effects
 - Default: If not defined for an ancient you just get the Guilty curse.
 - Orobas: You must pick a card for the next 2 card rewards.
+- Tanx: At the start of the next combat, lose 1 Strength.
+- Darv: Obtain a random Trash Heap card.
+- Vakuu: The first turn of the next combat is played for you.
