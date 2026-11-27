@@ -3,6 +3,7 @@ using BaseLib.Patches.Content;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Screens.Map;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
@@ -47,6 +48,16 @@ internal static class AncientReroll
         // Save the cost and act marker before the replacement generates offers.
         await SaveManager.Instance.SaveRun(room);
         await RunManager.Instance.EnterRoom(room);
+        
+        // Update the ancient map node in top bar in Blitz. 
+        if (run.GameMode == GameMode.Blitz)
+        {
+            var blitzPoint = NRun.Instance?.GlobalUi.TopBar.BlitzMap.MapPoints
+                .FirstOrDefault(node => node.Point.coord == run.Map.StartingMapPoint.coord);
+            blitzPoint?.UpdateIcon();
+        }
+        
+        // Update ancient on Map.
         if (NMapScreen.Instance?._startingPointNode is NAncientMapPoint point)
         {
             point._ancient = replacement;
