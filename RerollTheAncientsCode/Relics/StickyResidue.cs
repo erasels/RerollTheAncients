@@ -1,15 +1,13 @@
 using BaseLib.Abstracts;
 using BaseLib.Utils;
-using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Cards;
+using HarmonyLib;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
+using MegaCrit.Sts2.Core.Entities.RestSite;
+using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Helpers;
-using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.RelicPools;
-using MegaCrit.Sts2.Core.Nodes;
-using MegaCrit.Sts2.Core.Nodes.Vfx;
-using RerollTheAncients.RerollTheAncientsCode.Enchantments;
+using MegaCrit.Sts2.Core.Saves.Runs;
 
 namespace RerollTheAncients.RerollTheAncientsCode.Relics;
 
@@ -21,20 +19,46 @@ public sealed class StickyResidue : CustomRelicModel
     public override string PackedIconPath => ImageHelper.GetImagePath("ui/run_history/pael.png");
     protected override string PackedIconOutlinePath => ImageHelper.GetImagePath("ui/run_history/pael_outline.png");
     protected override string BigIconPath => PackedIconPath;
-    public override bool HasUponPickupEffect => true;
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => HoverTipFactory.FromEnchantment<ClingingGoopy>();
 
-    public override Task AfterObtained()
+    public override bool IsUsedUp => Spent;
+
+    [SavedProperty]
+    public bool Spent
     {
-        var enchantment = ModelDb.Enchantment<ClingingGoopy>();
-        var eligible = PileType.Deck.GetPile(Owner).Cards.Where(enchantment.CanEnchant).ToList();
-        if (eligible.Count > 0)
-        {
-            var card = Owner.PlayerRng.NonCombatGeneration.NextItem(eligible)!;
-            CardCmd.Enchant<ClingingGoopy>(card, 1);
-            NRun.Instance?.GlobalUi.CardPreviewContainer.AddChildSafely(NCardEnchantVfx.Create(card));
-        }
+        get => Status == RelicStatus.Disabled;
+        set => Status = value ? RelicStatus.Disabled : RelicStatus.Normal;
+    }
 
+    internal bool RequiresRest() => !Spent && !IsMelted && 
+                                    Owner.RunState.CurrentMapPoint?.Children.Any(child => child.PointType == MapPointType.Boss) == true; // Direct connection to boss node.
+
+    public override Task AfterRestSiteHeal(Player player, bool isMimicked)
+    {
+        if (player == Owner && !isMimicked && RequiresRest())
+        {
+            Flash();
+            Spent = true;
+        }
         return Task.CompletedTask;
+    }
+}
+
+// Filter the finished list so options added by other relics are covered too.
+[HarmonyPatch(typeof(RestSiteOption), nameof(RestSiteOption.Generate))]
+internal static class ForcedPreBossRestPatch
+{
+    [HarmonyPostfix]
+    private static void Postfix(Player player, List<RestSiteOption> __result)
+    {
+        if (!player.Relics.OfType<StickyResidue>().Any(relic => relic.RequiresRest()))
+            return;
+
+        var rest = __result.OfType<HealRestSiteOption>().FirstOrDefault() ?? new HealRestSiteOption(player);
+        // Another modded wackyness guard.
+        if (rest.IsEnabled)
+        {
+            __result.Clear();
+            __result.Add(rest);
+        }
     }
 }

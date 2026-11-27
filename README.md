@@ -10,9 +10,10 @@ This mod basically allows rerolling to a new ancient once per act. When an ancie
 - Vakuu: The first turn of the next combat is played for you.
 - Nonupeipe: Your next combat drops only 1 Gold for you.
 - Tezcatara: Downgrades up to 3 random upgraded cards for your next combat.
-- Pael: Enchant a random non-Basic card that grants Block with Goopy.
+- Pael: You must Rest at the next campfire immediately before a boss.
 
 ## Deprecated
 
 - Wax Seal turned your next Common, Uncommon, or Rare relic reward into wax that melted after 3 combats. Was added in [8cfa29d](https://github.com/erasels/RerollTheAncients/commit/8cfa29d).
 - Discarded Find added a random Trash Heap card to your deck. It was added in [5b9ba6d](https://github.com/erasels/RerollTheAncients/commit/5b9ba6d).
+- Sticky Residue originally enchanted a random non-Basic Block card with Goopy. It was added in [7f63240](https://github.com/erasels/RerollTheAncients/commit/7f63240).
