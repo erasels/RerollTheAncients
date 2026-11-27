@@ -1,0 +1,58 @@
+using HarmonyLib;
+using MegaCrit.Sts2.Core.Events;
+using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Nodes.Events;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
+
+namespace RerollTheAncients.RerollTheAncientsCode.Mechanics;
+
+/// <summary>Contains logic for the option/button on the ancient screen.</summary>
+internal static class AncientRerollOption
+{
+    private const string OptionKey = "REROLL_THE_ANCIENTS.reroll";
+
+    private static LocString Text(string entry)
+    {
+        return new LocString("events", $"{OptionKey}.{entry}");
+    }
+
+    // Append to the layout without being part of it so boon indices and offer history stay correct.
+    [HarmonyPatch(typeof(NEventLayout), nameof(NEventLayout.AddOptions))]
+    private static class AddButton
+    {
+        [HarmonyPrefix]
+        private static void Prefix(NEventLayout __instance, ref IEnumerable<EventOption> options)
+        {
+            if (__instance._event is not AncientEventModel ancient || ancient.Owner == null || ancient.IsFinished)
+                return;
+
+            if (!AncientReroll.CanOffer(ancient))
+                return;
+
+            var description = Text("description");
+            description.Add("Downside", AncientDownsides.GetDownside(ancient.Id).Description);
+            var title = Text("title");
+            var details = Text("details");
+            var button = new EventOption(ancient, () => AncientReroll.Replace((MegaCrit.Sts2.Core.Runs.RunState)ancient.Owner.RunState, ancient), title, description, OptionKey, [new HoverTip(title, details)]);
+            options = options.Append(button);
+        }
+    }
+
+    [HarmonyPatch(typeof(NEventRoom), nameof(NEventRoom.OptionButtonClicked))]
+    private static class HandleButton
+    {
+        [HarmonyPrefix]
+        private static bool Prefix(EventOption option)
+        {
+            if (option.TextKey != OptionKey)
+                return true;
+
+            // Chosen also debounces spamming the button.
+            TaskHelper.RunSafely(option.Chosen());
+            return false;
+        }
+    }
+}
