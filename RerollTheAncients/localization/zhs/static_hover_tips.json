@@ -1,3 +1,4 @@
 {
-  "REROLL_THE_ANCIENTS-CARD.description": "将一张「{Item}」加入你的牌组。"
+  "REROLL_THE_ANCIENTS-CARD.description": "将一张「{Item}」加入你的牌组。",
+  "REROLL_THE_ANCIENTS-OROBAS.description": "接下来的[blue]2[/blue]次卡牌奖励中，你每次都必须选择一张牌。"
 }

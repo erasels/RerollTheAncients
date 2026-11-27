@@ -4,6 +4,8 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
+using MegaCrit.Sts2.Core.Models.Events;
+using RerollTheAncients.RerollTheAncientsCode.Relics;
 
 namespace RerollTheAncients.RerollTheAncientsCode.Mechanics;
 
@@ -21,7 +23,15 @@ public sealed class AncientDownside(Func<string> describe, Func<Player, Task> ap
 
 public static class AncientDownsides
 {
-    private static readonly Dictionary<ModelId, AncientDownside> Downsides = new();
+    private static readonly Dictionary<ModelId, AncientDownside> Downsides = new()
+    {
+        // Orobas
+        [ModelDb.GetId<Orobas>()] = new AncientDownside(
+            () => new LocString("static_hover_tips", "REROLL_THE_ANCIENTS-OROBAS.description").GetFormattedText(),
+            IntenseCuriosity.Obtain)
+        
+        // Add more here
+    };
 
     /// <summary>Register by the ancient's event model ID. For other mods.</summary>
     /// <example>
