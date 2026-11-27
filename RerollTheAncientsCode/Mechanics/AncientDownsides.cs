@@ -25,6 +25,12 @@ public static class AncientDownsides
 {
     private static readonly Dictionary<ModelId, AncientDownside> Downsides = new()
     {
+        [ModelDb.GetId<Darv>()] = new AncientDownside(
+            () => ModelDb.Relic<DiscardedFind>().Description.GetFormattedText(),
+            player => RelicCmd.Obtain<DiscardedFind>(player)),
+        [ModelDb.GetId<Darv>()] = new AncientDownside(
+            () => ModelDb.Relic<DiscardedFind>().Description.GetFormattedText(),
+            player => RelicCmd.Obtain<DiscardedFind>(player)),
         // Orobas
         [ModelDb.GetId<Orobas>()] = new AncientDownside(
             () => new LocString("static_hover_tips", "REROLL_THE_ANCIENTS-OROBAS.description").GetFormattedText(),

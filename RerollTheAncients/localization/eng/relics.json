@@ -1,4 +1,8 @@
 {
+  "REROLLTHEANCIENTS-DISCARDED_FIND.title": "Discarded Find",
+  "REROLLTHEANCIENTS-DISCARDED_FIND.description": "Add a random card from the Trash Heap to your deck.",
+  "REROLLTHEANCIENTS-DISCARDED_FIND.title": "Discarded Find",
+  "REROLLTHEANCIENTS-DISCARDED_FIND.description": "Add a random card from the Trash Heap to your deck.",
   "REROLLTHEANCIENTS-INTENSE_CURIOSITY.title": "Intense Curiosity",
   "REROLLTHEANCIENTS-INTENSE_CURIOSITY.description": "You must take a card from your next [blue]{Rewards}[/blue] card {Rewards:plural:reward|rewards}.",
   "REROLLTHEANCIENTS-INTENSE_CURIOSITY.flavor": "Orobas still wants to know what you'll choose."
