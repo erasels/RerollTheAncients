@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Events;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
+using RerollTheAncients.RerollTheAncientsCode.Mechanics.Multiplayer;
 
 namespace RerollTheAncients.RerollTheAncientsCode.Mechanics;
 
@@ -29,14 +30,26 @@ internal static class AncientRerollOption
             if (__instance._event is not AncientEventModel ancient || ancient.Owner == null || ancient.IsFinished)
                 return;
 
+            var multiplayer = ancient.Owner.RunState.Players.Count > 1;
+            if (RerollVoting.IsWaiting(ancient))
+            {
+                var status = multiplayer ? "waiting" : "changing";
+                options = [new EventOption(ancient, null, Text(status + ".title"), Text(status + ".description"), OptionKey, [])];
+                return;
+            }
+
             if (!AncientReroll.CanOffer(ancient))
                 return;
 
             var description = Text("description");
             description.Add("Downside", AncientDownsides.GetDownside(ancient.Id).Description);
-            var title = Text("title");
-            var details = Text("details");
-            var button = new EventOption(ancient, () => AncientReroll.Replace((MegaCrit.Sts2.Core.Runs.RunState)ancient.Owner.RunState, ancient), title, description, OptionKey, [new HoverTip(title, details)]);
+            var title = Text(multiplayer ? "vote.title" : "title");
+            var details = Text(multiplayer ? "vote.details" : "details");
+            var button = new EventOption(ancient, () =>
+            {
+                RerollVoting.Request(ancient);
+                return Task.CompletedTask;
+            }, title, description, OptionKey, [new HoverTip(title, details)]);
             options = options.Append(button);
         }
     }

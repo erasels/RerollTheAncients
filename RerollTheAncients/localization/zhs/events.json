@@ -1,5 +1,11 @@
 {
   "REROLL_THE_ANCIENTS.reroll.title": "更换先古之民",
+  "REROLL_THE_ANCIENTS.reroll.vote.title": "投票更换先古之民（需全员同意）",
   "REROLL_THE_ANCIENTS.reroll.description": "{Downside}",
-  "REROLL_THE_ANCIENTS.reroll.details": "拜访另一位先古之民，重新选择恩赐。每幕只能更换一次。"
+  "REROLL_THE_ANCIENTS.reroll.details": "拜访另一位先古之民，重新选择恩赐。每幕只能更换一次。",
+  "REROLL_THE_ANCIENTS.reroll.vote.details": "若全员同意，队伍将拜访另一位先古之民，每人都要付出代价。若有人接受恩赐，队伍将继续拜访当前的先古之民。每幕只能更换一次。",
+  "REROLL_THE_ANCIENTS.reroll.waiting.title": "等待队友",
+  "REROLL_THE_ANCIENTS.reroll.waiting.description": "你已投票更换先古之民。若有队友接受恩赐，你也可以在此选择恩赐。",
+  "REROLL_THE_ANCIENTS.reroll.changing.title": "正在更换先古之民",
+  "REROLL_THE_ANCIENTS.reroll.changing.description": "另一位先古之民正向你走来。"
 }

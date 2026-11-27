@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.Map;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
+using RerollTheAncients.RerollTheAncientsCode.Mechanics.Multiplayer;
 
 namespace RerollTheAncients.RerollTheAncientsCode.Mechanics;
 
@@ -21,9 +22,9 @@ internal static class AncientReroll
     internal static bool CanOffer(AncientEventModel ancient)
     {
         var run = ancient.Owner!.RunState;
-        return CurrentVisit(ancient) is { IsPreFinished: false }
+        return CurrentVisit(ancient) is { IsPreFinished: false } room
                && LastRerolledAct[run] != run.CurrentActIndex
-               && run.Players.Count == 1
+               && RerollVoting.IsOpen(room, run)
                && !ancient.IsFinished && ancient.CurrentOptions.Any(option => !option.IsProceed)
                && Candidates(run, ancient.Id).Count > 0;
     }

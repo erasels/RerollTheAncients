@@ -1,5 +1,11 @@
 {
   "REROLL_THE_ANCIENTS.reroll.title": "Spurn Ancient",
+  "REROLL_THE_ANCIENTS.reroll.vote.title": "Vote to Spurn Ancient (unanimous)",
   "REROLL_THE_ANCIENTS.reroll.description": "{Downside}",
-  "REROLL_THE_ANCIENTS.reroll.details": "Meet a different Ancient and replace these offers. You can reroll once per act."
+  "REROLL_THE_ANCIENTS.reroll.details": "Meet a different Ancient and replace these offers. You can reroll once per act.",
+  "REROLL_THE_ANCIENTS.reroll.vote.details": "If everyone votes to reroll, the party meets a different Ancient and everyone pays the cost. If anyone takes a boon, the party keeps this Ancient. The party can reroll once per act.",
+  "REROLL_THE_ANCIENTS.reroll.waiting.title": "Waiting for the party",
+  "REROLL_THE_ANCIENTS.reroll.waiting.description": "You voted to reroll. If anyone takes a boon, you can choose a boon here.",
+  "REROLL_THE_ANCIENTS.reroll.changing.title": "Rerolling Ancient",
+  "REROLL_THE_ANCIENTS.reroll.changing.description": "A different Ancient approaches."
 }
