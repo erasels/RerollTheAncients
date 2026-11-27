@@ -41,15 +41,16 @@ internal static class AncientRerollOption
             if (!AncientReroll.CanOffer(ancient))
                 return;
 
+            var downside = AncientDownsides.GetDownside(ancient.Id);
             var description = Text("description");
-            description.Add("Downside", AncientDownsides.GetDownside(ancient.Id).Description);
+            description.Add("Downside", downside.Description);
             var title = Text(multiplayer ? "vote.title" : "title");
             var details = Text(multiplayer ? "vote.details" : "details");
             var button = new EventOption(ancient, () =>
             {
                 RerollVoting.Request(ancient);
                 return Task.CompletedTask;
-            }, title, description, OptionKey, [new HoverTip(title, details)]);
+            }, title, description, OptionKey, [new HoverTip(title, details), .. downside.GetHoverTips()]);
             options = options.Append(button);
         }
     }

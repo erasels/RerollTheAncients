@@ -1,10 +1,12 @@
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Events;
+using RerollTheAncients.RerollTheAncientsCode.Enchantments;
 using RerollTheAncients.RerollTheAncientsCode.Relics;
 
 namespace RerollTheAncients.RerollTheAncientsCode.Mechanics;
@@ -14,6 +16,8 @@ public sealed class AncientDownside(Func<string> describe, Func<Player, Task> ap
 {
     // Can be automated but allows for adding flavor if needed.
     public string Description => describe();
+
+    public Func<IEnumerable<IHoverTip>> GetHoverTips { get; init; } = () => [];
 
     public Task Apply(Player player)
     {
@@ -29,7 +33,10 @@ public static class AncientDownsides
         // Darv
         [ModelDb.GetId<Darv>()] = new AncientDownside(
             () => ModelDb.Relic<DeadWeight>().Description.GetFormattedText(),
-            RelicCmd.Obtain<DeadWeight>),
+            RelicCmd.Obtain<DeadWeight>)
+        {
+            GetHoverTips = () => HoverTipFactory.FromEnchantment<Encumbered>()
+        },
 
         // Tanx
         [ModelDb.GetId<Tanx>()] = new AncientDownside(
