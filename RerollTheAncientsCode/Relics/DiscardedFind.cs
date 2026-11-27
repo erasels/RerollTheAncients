@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.Models.RelicPools;
 
 namespace RerollTheAncients.RerollTheAncientsCode.Relics;
 
+// Darv downside
 [Pool(typeof(EventRelicPool))]
 public sealed class DiscardedFind : CustomRelicModel
 {

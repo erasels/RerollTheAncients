@@ -12,6 +12,7 @@ using MegaCrit.Sts2.Core.Models.RelicPools;
 
 namespace RerollTheAncients.RerollTheAncientsCode.Relics;
 
+// Vakuu downside
 [Pool(typeof(EventRelicPool))]
 public sealed class UninvitedWhisper : CustomRelicModel
 {
@@ -28,13 +29,17 @@ public sealed class UninvitedWhisper : CustomRelicModel
         set => Status = value ? RelicStatus.Disabled : RelicStatus.Normal;
     }
 
+    // Bit of a hack to call Earring code in case the logic gets changed in the future.
     public override async Task AfterAutoPrePlayPhaseEnteredLate(PlayerChoiceContext choiceContext, Player player)
     {
-        if (Spent || player != Owner || player.PlayerCombatState!.TurnNumber != 1) return;
+        if (Spent || player != Owner || player.PlayerCombatState!.TurnNumber != 1) 
+            return;
 
         Flash();
         Spent = true;
-        if (Owner.GetRelic<WhisperingEarring>() is { IsMelted: false }) return;
+        // No need to execute the logic if Earring is already present somehow.
+        if (Owner.GetRelic<WhisperingEarring>() is { IsMelted: false }) 
+            return;
 
         var earring = ModelDb.Relic<WhisperingEarring>().ToMutable();
         earring.Owner = Owner;
@@ -43,7 +48,7 @@ public sealed class UninvitedWhisper : CustomRelicModel
 
     public override Task AfterCombatEnd(CombatRoom room)
     {
-        // The combat can end before the owner gets a turn.
+        // Safeguard for modded wackyness.
         Spent = true;
         return Task.CompletedTask;
     }

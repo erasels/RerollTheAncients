@@ -10,6 +10,7 @@ using MegaCrit.Sts2.Core.Models.RelicPools;
 
 namespace RerollTheAncients.RerollTheAncientsCode.Relics;
 
+// Tanx downside
 [Pool(typeof(EventRelicPool))]
 public sealed class FalteringStrength : CustomRelicModel
 {

@@ -12,7 +12,7 @@ namespace RerollTheAncients.RerollTheAncientsCode.Mechanics;
 /// <summary>Provides custom text that is shown as the button description and method to obtain the downside.</summary>
 public sealed class AncientDownside(Func<string> describe, Func<Player, Task> apply)
 {
-    // Could be automated but allows for adding flavor if needed.
+    // Can be automated but allows for adding flavor if needed.
     public string Description => describe();
 
     public Task Apply(Player player)
@@ -25,24 +25,21 @@ public static class AncientDownsides
 {
     private static readonly Dictionary<ModelId, AncientDownside> Downsides = new()
     {
+        // Darv
         [ModelDb.GetId<Darv>()] = new AncientDownside(
             () => ModelDb.Relic<DiscardedFind>().Description.GetFormattedText(),
             player => RelicCmd.Obtain<DiscardedFind>(player)),
-        [ModelDb.GetId<Darv>()] = new AncientDownside(
-            () => ModelDb.Relic<DiscardedFind>().Description.GetFormattedText(),
-            player => RelicCmd.Obtain<DiscardedFind>(player)),
+
+        // Tanx
         [ModelDb.GetId<Tanx>()] = new AncientDownside(
             () => ModelDb.Relic<FalteringStrength>().Description.GetFormattedText(),
             player => RelicCmd.Obtain<FalteringStrength>(player)),
-        [ModelDb.GetId<Tanx>()] = new AncientDownside(
-            () => ModelDb.Relic<FalteringStrength>().Description.GetFormattedText(),
-            player => RelicCmd.Obtain<FalteringStrength>(player)),
+        
+        // Vakuu
         [ModelDb.GetId<Vakuu>()] = new AncientDownside(
             () => ModelDb.Relic<UninvitedWhisper>().Description.GetFormattedText(),
             player => RelicCmd.Obtain<UninvitedWhisper>(player)),
-        [ModelDb.GetId<Vakuu>()] = new AncientDownside(
-            () => ModelDb.Relic<UninvitedWhisper>().Description.GetFormattedText(),
-            player => RelicCmd.Obtain<UninvitedWhisper>(player)),
+        
         // Orobas
         [ModelDb.GetId<Orobas>()] = new AncientDownside(
             () => new LocString("static_hover_tips", "REROLL_THE_ANCIENTS-OROBAS.description").GetFormattedText(),
