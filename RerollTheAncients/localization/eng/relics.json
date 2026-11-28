@@ -6,7 +6,7 @@
   "REROLLTHEANCIENTS-STICKY_RESIDUE.description": "You must [gold]Rest[/gold] at the next campfire immediately before a boss.",
   "REROLLTHEANCIENTS-STICKY_RESIDUE.flavor": "Sticky fingers were never this annoying before.",
   "REROLLTHEANCIENTS-LAST_COIN.title": "Last Coin",
-  "REROLLTHEANCIENTS-LAST_COIN.description": "Your next combat drops only [blue]1[/blue] Gold for you.",
+  "REROLLTHEANCIENTS-LAST_COIN.description": "Your next combat drops only [blue]1[/blue] Gold.",
   "REROLLTHEANCIENTS-LAST_COIN.flavor": "You count it twice. Still one.",
   "REROLLTHEANCIENTS-BURNT_COOKIE.title": "Burnt Cookie",
   "REROLLTHEANCIENTS-BURNT_COOKIE.description": "At the start of your next combat, downgrade [blue]3[/blue] random upgraded cards for that combat.",

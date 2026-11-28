@@ -5,23 +5,54 @@
   "REROLL_THE_ANCIENTS.reroll.vote.details": "Choose a boon or vote to meet a different Ancient. You can change your vote until everyone agrees. The party can reroll once per act.",
 
   "REROLL_THE_ANCIENTS.NEOW.complain.0-0.ancient": "[sine]...you'll be back... ...soon enough...[/sine]",
+  "REROLL_THE_ANCIENTS.NEOW.complain.1-0.ancient": "[sine][red][jitter]...ungrateful...[/red][/jitter][/sine]",
+  "REROLL_THE_ANCIENTS.NEOW.complain.2-0.ancient": "[sine]...where else.. ..is there to go...?[/sine]",
 
   "REROLL_THE_ANCIENTS.DARV.complain.0-0.ancient": "Least you can do is take some of this Trash with you.",
   "REROLL_THE_ANCIENTS.DARV.complain.0-1.char": "[i]You run before more gets dumped on you.[/i]",
+  "REROLL_THE_ANCIENTS.DARV.complain.1-0.ancient": "Hey, thanks for takin' that off my hands!",
+  "REROLL_THE_ANCIENTS.DARV.complain.2-0.char": "[i]You try to slip away before Darv can foist anything on you.[/i]",
+  "REROLL_THE_ANCIENTS.DARV.complain.2-1.char": "[i]Suddenly, your pockets are burdened with unexpected weight.[/i]",
+  "REROLL_THE_ANCIENTS.DARV.complain.2-2.ancient": "What, you think I'm running a charity? This junk ain't gonna get rid of itself!",
+  "REROLL_THE_ANCIENTS.DARV.complain.2-3.ancient": "Well, y'know, except for when it does.",
 
-  "REROLL_THE_ANCIENTS.PAEL.complain.0-0.ancient": "[thinky_dots]Take care. I may have dripped on you...[/thinky_dots]",
+  "REROLL_THE_ANCIENTS.PAEL.complain.0-0.ancient": "[thinky_dots]Be careful. I may have dripped on you...[/thinky_dots]",
+  "REROLL_THE_ANCIENTS.PAEL.complain.1-0.char": "[i]Pael drifts off, and you leave without waking him.[/i]",
+  "REROLL_THE_ANCIENTS.PAEL.complain.1-1.char": "[i]Somehow, you still manage to get wax on your hands.[/i]",
+  "REROLL_THE_ANCIENTS.PAEL.complain.1-2.char": "[i]It really is everywhere...[/i]",
+  "REROLL_THE_ANCIENTS.PAEL.complain.2-0.ancient": "[thinky_dots]Was it something I said? Or just the wax...?[/thinky_dots]",
 
   "REROLL_THE_ANCIENTS.OROBAS.complain.0-0.ancient": "Leaving!!! Without telling me a story!!! Sad!!!",
+  "REROLL_THE_ANCIENTS.OROBAS.complain.1-0.ancient": "Come back with stories!!! Or I'll be angry!",
+  "REROLL_THE_ANCIENTS.OROBAS.complain.1-1.ancient": "Being angry makes me sad!!",
+  "REROLL_THE_ANCIENTS.OROBAS.complain.1-2.ancient": "Don't like being sad!!!",
+  "REROLL_THE_ANCIENTS.OROBAS.complain.2-0.char": "[i]Orobas chatters on happily, not noticing you've already left.[/i]",
+  "REROLL_THE_ANCIENTS.OROBAS.complain.2-1.char": "[i]You feel a little guilty about it.[/i]",
 
   "REROLL_THE_ANCIENTS.TEZCATARA.complain.0-0.ancient": "Are you really leaving me, dearie?",
   "REROLL_THE_ANCIENTS.TEZCATARA.complain.0-1.char": "[i]You smell something burning.[/i]",
   "REROLL_THE_ANCIENTS.TEZCATARA.complain.0-2.ancient": "[red]Take this[/red] before you go. I insist.",
+  "REROLL_THE_ANCIENTS.TEZCATARA.complain.1-0.ancient": "I don't recall saying you could [red]leave[/red].",
+  "REROLL_THE_ANCIENTS.TEZCATARA.complain.2-0.ancient": "The [jitter]weakest[/jitter] hatchlings are always so eager to leave the nest.",
+  "REROLL_THE_ANCIENTS.TEZCATARA.complain.2-1.ancient": "Until they hit the ground and [red]break their necks[/red].",
 
   "REROLL_THE_ANCIENTS.TANX.complain.0-0.ancient": "[jitter]COWARDICE IS WEAKNESS! FACE ME HEAD ON![/jitter]",
+  "REROLL_THE_ANCIENTS.TANX.complain.1-0.char": "[i]You flee with all your might from the ripping teeth and rending claws of Tanx.[/i]",
+  "REROLL_THE_ANCIENTS.TANX.complain.1-1.ancient": "[jitter]I'M SO ANGRY AND I DON'T EVEN KNOW WHY!!![/jitter]",
+  "REROLL_THE_ANCIENTS.TANX.complain.2-0.ancient": "[jitter]I DON'T NEED TO FIGHT YOU! I CAN FIGHT MYSELF![/jitter]",
+  "REROLL_THE_ANCIENTS.TANX.complain.2-1.char": "[i]You hear the sound of something breaking behind you.[/i]",
+  "REROLL_THE_ANCIENTS.TANX.complain.2-2.ancient": "[jitter]TAKE THAT, YOU STUPID CHIMERA!!![/jitter]",
 
   "REROLL_THE_ANCIENTS.NONUPEIPE.complain.0-0.ancient": "[i]Fine[/i], I won't force you to accept my fabulous blessings.",
-
-  "REROLL_THE_ANCIENTS.VAKUU.complain.0-0.ancient": "Shoulda checked the termination clause on that contract, puppet.",
+  "REROLL_THE_ANCIENTS.NONUPEIPE.complain.1-0.ancient": "You're turning your back on [b]me[/b]!?",
+  "REROLL_THE_ANCIENTS.NONUPEIPE.complain.1-1.ancient": "Who's your manager? I'll be filing a complaint about this.",
+  "REROLL_THE_ANCIENTS.NONUPEIPE.complain.2-0.ancient": "I hope you get Vakuu, you ungrateful worm!",
   
+  "REROLL_THE_ANCIENTS.VAKUU.complain.0-0.ancient": "Oh, how dull.",
+  "REROLL_THE_ANCIENTS.VAKUU.complain.0-1.ancient": "I'll remind you of this the next time.",
+  "REROLL_THE_ANCIENTS.VAKUU.complain.1-0.ancient": "Shoulda checked the termination clause on that contract, puppet.",
+  "REROLL_THE_ANCIENTS.VAKUU.complain.2-0.ancient": "What, you think I care if you leave?",
+  "REROLL_THE_ANCIENTS.VAKUU.complain.2-1.ancient": "Your soul is already [b][jitter]mine[/jitter][/b].",
+
   "REROLL_THE_ANCIENTS.DEFAULT.complain.0-0.char": "[i]You are being judged...[/i]"
 }
