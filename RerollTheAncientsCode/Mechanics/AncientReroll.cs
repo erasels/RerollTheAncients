@@ -48,7 +48,8 @@ internal static class AncientReroll
 
         // Save the cost and act marker before the replacement generates offers.
         await SaveManager.Instance.SaveRun(room);
-        await RunManager.Instance.EnterRoom(room);
+        // Transition effect.
+        await RerollTransition.Play(() => RunManager.Instance.EnterRoom(room));
         
         // Update the ancient map node in top bar in Blitz. 
         if (run.GameMode == GameMode.Blitz)
