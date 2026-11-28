@@ -1,0 +1,5 @@
+{
+  "REROLLTHEANCIENTS-ANCIENT_CONTEMPT.title": "Ancient's Contempt",
+  "REROLLTHEANCIENTS-ANCIENT_CONTEMPT.namedTitle": "{Ancient}'s Contempt",
+  "REROLLTHEANCIENTS-ANCIENT_CONTEMPT.description": "Removed from your [gold]Deck[/gold] after {Combats:diff()} {Combats:plural:combat|combats}."
+}

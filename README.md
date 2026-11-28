@@ -1,9 +1,12 @@
 # Reroll the Ancient
 
-This mod basically allows rerolling to a new ancient once per act. When an ancient is rerolled they give you a small downside because you made them angry >:(
+This mod allows rerolling to a new ancient once per act. When an ancient is rerolled they give you a small downside because you made them angry >:( 
+They can also have custom text that they say to you if you reroll away from them.
+
+In multiplayer, you vote on what you want to do by either selecting the reroll button of a boon. Once everybody has either voted a boon or the reroll, the choices resolve.
 
 ## Effects
-- Default: If not defined for an ancient you just get the Guilty curse.
+- Default: If not defined for an ancient you get a custom curse `Name's Contempt` or just Ancient's if the name is longer than 10 characters which is a curse that removes itself from your deck after 2 combats.
 - Orobas: You must pick a card for the next 2 card rewards.
 - Tanx: At the start of the next combat, lose 1 Strength.
 - Darv: Enchant one random card with Encumbered. It deals 1 less damage and gains 1 less Block.
