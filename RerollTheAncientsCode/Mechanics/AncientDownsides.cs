@@ -69,10 +69,7 @@ public static class AncientDownsides
             IntenseCuriosity.Obtain)
     };
 
-    /// <summary>Register by the ancient's event model ID. For other mods.</summary>
-    /// <example>
-    ///     <c>AncientDownsides.Register(new ModelId("EVENT", "MYMOD-MY_ANCIENT"), downside);</c>
-    /// </example>
+    // Adds downside to list.
     public static void RegisterDownside(ModelId ancientId, AncientDownside downside)
     {
         ArgumentNullException.ThrowIfNull(ancientId);

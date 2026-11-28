@@ -15,6 +15,33 @@ In multiplayer, you vote on what you want to do by either selecting the reroll b
 - Tezcatara: Downgrades up to 3 random upgraded cards for your next combat.
 - Pael: You must Rest at the next campfire immediately before a boss.
 
+## Modded ancients compatibility
+
+Call `ModCompatDownside.RegisterDownside` with your ancient's event model ID, a function that returns the downside's description, and a function that applies the downside to the player. You can also supply extra hover tips.
+
+This patch registers a Circlet downside when the mod is loaded. Replace `MyAncient`.
+
+```csharp
+[HarmonyPatch(typeof(ModelDb), nameof(ModelDb.Init))]
+internal static class RegisterAncientDownsidePatch
+{
+    [HarmonyPostfix]
+    private static void Postfix()
+    {
+        var register = AccessTools.TypeByName("RerollTheAncients.RerollTheAncientsCode.ModCompatDownside")
+            ?.GetMethod("RegisterDownside")
+            ?.CreateDelegate<Action<ModelId, Func<string>, Func<Player, Task>, Func<IEnumerable<IHoverTip>>?>>();
+
+        register?.Invoke(ModelDb.GetId<MyAncient>(),
+            () => ModelDb.Relic<Circlet>().Description.GetFormattedText(),
+            RelicCmd.Obtain<Circlet>,
+            HoverTipFactory.FromRelic<Circlet>);
+    }
+}
+```
+
+Pass `null` as the fourth argument for a downside without extra hover tips.
+
 ## Deprecated
 
 - Wax Seal turned your next Common, Uncommon, or Rare relic reward into wax that melted after 3 combats. Was added in [8cfa29d](https://github.com/erasels/RerollTheAncients/commit/8cfa29d).
