@@ -1,8 +1,5 @@
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Events;
-using MegaCrit.Sts2.Core.Helpers;
-using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Events;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
@@ -10,63 +7,52 @@ using RerollTheAncients.RerollTheAncientsCode.Mechanics.Multiplayer;
 
 namespace RerollTheAncients.RerollTheAncientsCode.Mechanics;
 
-/// <summary>Contains logic for the option/button on the ancient screen.</summary>
+/// <summary>Adds the reroll panel to the ancient screen and handles clicks on the boons.</summary>
+[HarmonyPatch]
 internal static class AncientRerollOption
 {
-    private const string OptionKey = "REROLL_THE_ANCIENTS.reroll";
-
-    private static LocString Text(string entry)
-    {
-        return new LocString("events", $"{OptionKey}.{entry}");
-    }
-
-    // Append to the layout without being part of it so boon indices and offer history stay correct.
+    // Add reroll panel if in ancient room and ancient can be rolled for.
+    [HarmonyPostfix]
     [HarmonyPatch(typeof(NEventLayout), nameof(NEventLayout.AddOptions))]
-    private static class AddButton
+    private static void AddButton(NEventLayout __instance)
     {
-        [HarmonyPrefix]
-        private static void Prefix(NEventLayout __instance, ref IEnumerable<EventOption> options)
-        {
-            if (__instance._event is not AncientEventModel ancient || ancient.Owner == null || ancient.IsFinished)
-                return;
+        if (__instance is not NAncientEventLayout layout || layout._event is not AncientEventModel ancient)
+            return;
 
-            var multiplayer = ancient.Owner.RunState.Players.Count > 1;
-            if (RerollVoting.IsWaiting(ancient))
-            {
-                var status = multiplayer ? "waiting" : "changing";
-                options = [new EventOption(ancient, null, Text(status + ".title"), Text(status + ".description"), OptionKey, [])];
-                return;
-            }
-
-            if (!AncientReroll.CanOffer(ancient))
-                return;
-
-            var downside = AncientDownsides.GetDownside(ancient.Id);
-            var description = Text("description");
-            description.Add("Downside", downside.Description);
-            var title = Text(multiplayer ? "vote.title" : "title");
-            var details = Text(multiplayer ? "vote.details" : "details");
-            var button = new EventOption(ancient, () =>
-            {
-                RerollVoting.Request(ancient);
-                return Task.CompletedTask;
-            }, title, description, OptionKey, [new HoverTip(title, details), .. downside.GetHoverTips()]);
-            options = options.Append(button);
-        }
+        if (AncientReroll.CanOffer(ancient))
+            layout.AddChild(new RerollPanel { Name = "RerollPanel" });
     }
 
-    [HarmonyPatch(typeof(NEventRoom), nameof(NEventRoom.OptionButtonClicked))]
-    private static class HandleButton
+    // Remove panel when it's over.
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(NEventLayout), nameof(NEventLayout.ClearOptions))]
+    private static void ClearButton(NEventLayout __instance)
     {
-        [HarmonyPrefix]
-        private static bool Prefix(EventOption option)
-        {
-            if (option.TextKey != OptionKey)
-                return true;
+        if (__instance.GetNodeOrNull<RerollPanel>("RerollPanel") is not { } panel)
+            return;
 
-            // Chosen also debounces spamming the button.
-            TaskHelper.RunSafely(option.Chosen());
+        __instance.RemoveChild(panel);
+        panel.QueueFree();
+    }
+
+    // Turn a boon click into a vote while the party is deciding.
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(NEventRoom), nameof(NEventRoom.OptionButtonClicked))]
+    private static bool ChooseBoon(NEventRoom __instance, EventOption option, int index)
+    {
+        if (__instance._event is not AncientEventModel ancient || AncientReroll.CurrentVisit(ancient) is not { } room)
+            return true;
+
+        // Ignore clicks on the old boons while the new ancient is spawning in.
+        if (RerollVoting.GetVisit(room).Replacing)
             return false;
-        }
+
+        // Let the game handle solo choices, ordinary event buttons and visits without a reroll.
+        if (ancient.Owner!.RunState.Players.Count == 1 || option.IsProceed || option.IsLocked || !AncientReroll.CanOffer(ancient))
+            return true;
+
+        // Keeps track of selected boon during voting to resolve once done.
+        RerollVoting.Select(ancient, index);
+        return false;
     }
 }

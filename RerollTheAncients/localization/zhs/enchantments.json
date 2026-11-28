@@ -1,7 +1,4 @@
 {
   "REROLLTHEANCIENTS-ENCUMBERED.title": "负重",
-  "REROLLTHEANCIENTS-ENCUMBERED.description": "这张牌造成的伤害减少[blue]1[/blue]点，获得的[gold]格挡[/gold]减少[blue]1[/blue]点。",
-  "REROLLTHEANCIENTS-CLINGING_GOOPY.title": "黏糊",
-  "REROLLTHEANCIENTS-CLINGING_GOOPY.description": "这张牌获得[gold]消耗[/gold]。当被打出时，这张牌的[gold]格挡[/gold]值永久增加[blue]1[/blue]点。",
-  "REROLLTHEANCIENTS-CLINGING_GOOPY.extraCardText": "这张牌的[gold]格挡[/gold]值永久增加[blue]1[/blue]点。"
+  "REROLLTHEANCIENTS-ENCUMBERED.description": "这张牌造成的伤害减少[blue]1[/blue]点，获得的[gold]格挡[/gold]减少[blue]1[/blue]点。"
 }
