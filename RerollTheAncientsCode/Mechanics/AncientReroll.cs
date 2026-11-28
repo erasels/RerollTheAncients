@@ -13,13 +13,14 @@ using RerollTheAncients.RerollTheAncientsCode.Mechanics.Multiplayer;
 namespace RerollTheAncients.RerollTheAncientsCode.Mechanics;
 
 /// <summary>
-/// 
+/// Finds a different ancient for this act and handles the cost of rerolling.
 /// </summary>
 internal static class AncientReroll
 {
     private static readonly SavedSpireField<IRunState, int> LastRerolledAct = new(() => -1, "RerollTheAncients_LastRerolledAct");
 
     // Checks if reroll can be shown.
+    // Basically: Need an unused reroll, an ancient still offering boons and another applicable ancient.
     internal static bool CanOffer(AncientEventModel ancient)
     {
         var run = ancient.Owner!.RunState;
@@ -33,8 +34,8 @@ internal static class AncientReroll
     // Takes care of replacing the ancient while keeping the run history and map correct and saving the choice.
     internal static async Task Replace(RunState run, AncientEventModel original)
     {
-        // Get new ancient.
-        var replacement = run.Rng.UpFront.NextItem(Candidates(run, original.Id))!; // is this the right RNG?
+        // Get new ancient and apply downside.
+        var replacement = run.Rng.UpFront.NextItem(Candidates(run, original.Id))!;
         var room = new EventRoom(replacement);
         var downside = AncientDownsides.GetDownside(original.Id);
         foreach (var player in run.Players)
@@ -66,6 +67,7 @@ internal static class AncientReroll
         }
     }
     
+    // Only count this visit if the ancient on screen matches the room and the map history.
     internal static EventRoom? CurrentVisit(AncientEventModel ancient)
     {
         var run = ancient.Owner!.RunState;

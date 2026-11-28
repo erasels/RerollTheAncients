@@ -1,10 +1,12 @@
 using HarmonyLib;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Runs;
 
 namespace RerollTheAncients.RerollTheAncientsCode.Mechanics.Multiplayer;
 
+/// <summary>
+/// Hooks for voting in MP.
+/// </summary>
 [HarmonyPatch]
 internal static class RerollVotingPatches
 {
@@ -22,31 +24,10 @@ internal static class RerollVotingPatches
         __instance._messageBuffer.UnregisterMessageHandler<AncientRerollVote>(RerollVoting.ReceiveVote);
     }
 
-    [HarmonyPrefix]
-    [HarmonyPatch(typeof(EventSynchronizer), nameof(EventSynchronizer.ChooseLocalOption))]
-    private static bool AllowLocalChoice(EventSynchronizer __instance)
-    {
-        return __instance.GetLocalEvent() is not AncientEventModel ancient || !RerollVoting.IsWaiting(ancient);
-    }
-
-    [HarmonyPrefix]
-    [HarmonyPatch(typeof(EventSynchronizer), nameof(EventSynchronizer.ChooseOptionForEvent))]
-    private static void OrdinaryChoice()
-    {
-        RerollVoting.CloseVoting();
-    }
-
-    [HarmonyPrefix]
-    [HarmonyPatch(typeof(EventSynchronizer), nameof(EventSynchronizer.PlayerVotedForSharedOptionIndex))]
-    private static void OrdinaryVote()
-    {
-        RerollVoting.CloseVoting();
-    }
-
     [HarmonyPostfix]
     [HarmonyPatch(typeof(RunManager), nameof(RunManager.RemotePlayerDisconnected))]
     private static void PeerLeft()
     {
-        RerollVoting.CloseVoting();
+        RerollVoting.PeerLeft();
     }
 }
