@@ -138,5 +138,8 @@ internal static class RerollVoting
         internal bool Closed;
         internal bool Replacing;
         internal Dictionary<ulong, int> Choices { get; } = [];
+        
+        // For dev command.
+        internal List<AncientEventModel>? DebugCandidates; 
     }
 }

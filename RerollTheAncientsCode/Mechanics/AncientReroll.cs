@@ -32,6 +32,7 @@ internal static class AncientReroll
     }
 
     // Takes care of replacing the ancient while keeping the run history and map correct and saving the choice.
+    // Also gives the downside, transition effect, showing complaint, etc.
     internal static async Task Replace(RunState run, AncientEventModel original)
     {
         // Get new ancient and apply downside.
@@ -50,6 +51,9 @@ internal static class AncientReroll
         await SaveManager.Instance.SaveRun(room);
         // Transition effect.
         await RerollTransition.Play(() => RunManager.Instance.EnterRoom(room));
+        // Show the old ancient's complaint.
+        if (run.CurrentRoom == room)
+            AncientComplaint.ShowAfterReroll(original, room);
         
         // Update the ancient map node in top bar in Blitz. 
         if (run.GameMode == GameMode.Blitz)
@@ -82,6 +86,10 @@ internal static class AncientReroll
     // Gets ancients that can spawn.
     private static List<AncientEventModel> Candidates(IRunState run, ModelId original)
     {
+        // For dev command.
+        if (run.CurrentRoom is EventRoom room && RerollVoting.GetVisit(room).DebugCandidates is { } debug)
+            return debug;
+
         // Only show reroll on Neow if there are modded act 1 ancients.
         var local = run.Act.GetUnlockedAncients(run.UnlockState);
         if (run.CurrentActIndex == 0)
@@ -115,5 +123,12 @@ internal static class AncientReroll
                LastRerolledAct[run] == run.CurrentActIndex &&
                run.CurrentMapPointHistoryEntry is { MapPointType: MapPointType.Ancient } history &&
                history.Rooms.FirstOrDefault()?.ModelId == room.ModelId && run.Act.Ancient.Id == room.ModelId;
+    }
+    
+    // For dev command, make sure reroll is available and optionally force specific ancient to be rerolled to.
+    internal static void PrepareDebugVisit(IRunState run, EventRoom room, List<AncientEventModel> candidates)
+    {
+        LastRerolledAct[run] = -1;
+        RerollVoting.GetVisit(room).DebugCandidates = candidates;
     }
 }

@@ -2,5 +2,7 @@
   "REROLL_THE_ANCIENTS.reroll.title": "更换先古之民",
   "REROLL_THE_ANCIENTS.reroll.cost": "{Downside}",
   "REROLL_THE_ANCIENTS.reroll.details": "拜访另一位先古之民，重新选择恩赐。每幕只能更换一次。",
-  "REROLL_THE_ANCIENTS.reroll.vote.details": "选择一项恩赐，或投票拜访另一位先古之民。全员达成一致前，你可以更改选择。每幕只能更换一次。"
+  "REROLL_THE_ANCIENTS.reroll.vote.details": "选择一项恩赐，或投票拜访另一位先古之民。全员达成一致前，你可以更改选择。每幕只能更换一次。",
+  
+  "REROLL_THE_ANCIENTS.DEFAULT.complain.0-0.ancient": "这就走了？我还有东西要给你呢。"
 }
