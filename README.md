@@ -54,6 +54,8 @@ This mostly follows the syntax of base game ancient dialogue. The first number i
 The second number is the index within the sequence of that dialogue. So `1-2` would be the second set of dialogue with this being the third message within it.
 The ending `.ancient` or `.char` decide whom the dialogue bubble is assigned to.
 
+For testing there's the `rerollancient [start ancient] [optional result ancient]` console command, it will teleport you into the room of the given ancient with an unspent reroll.
+
 ## Deprecated
 
 - Wax Seal turned your next Common, Uncommon, or Rare relic reward into wax that melted after 3 combats. Was added in [8cfa29d](https://github.com/erasels/RerollTheAncients/commit/8cfa29d).
