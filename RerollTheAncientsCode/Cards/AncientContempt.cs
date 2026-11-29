@@ -78,7 +78,7 @@ public sealed class AncientContempt() : CustomCardModel(-1, CardType.Curse, Card
         }
     }
 
-    // Gets the name of the ancient and adds *'s Attention to it, if it's too long, it just says Ancient. 
+    // Gets the name of the ancient and adds a postfix to it, if it's too long, it just says Ancient. 
     internal static string TitleFor(AncientEventModel? ancient)
     {
         var name = ancient?.Title.GetFormattedText();

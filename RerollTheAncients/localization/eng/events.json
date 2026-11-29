@@ -54,5 +54,6 @@
   "REROLL_THE_ANCIENTS.VAKUU.complain.2-0.ancient": "What, you think I care if you leave?",
   "REROLL_THE_ANCIENTS.VAKUU.complain.2-1.ancient": "Your soul is already [b][jitter]mine[/jitter][/b].",
 
-  "REROLL_THE_ANCIENTS.DEFAULT.complain.0-0.char": "[i]You are being judged...[/i]"
+  "REROLL_THE_ANCIENTS.DEFAULT.complain.0-0.char": "[i]You are being judged...[/i]",
+  "REROLL_THE_ANCIENTS.DEFAULT.complain.1-0.ancient": "[sine][i]{Ancient} will remember that...[/i][/sine]"
 }

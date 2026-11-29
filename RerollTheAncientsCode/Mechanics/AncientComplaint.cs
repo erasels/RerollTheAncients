@@ -38,7 +38,7 @@ internal partial class AncientComplaint : Control
                    || LocString.Exists("events", $"{prefix}{index}-0.char");
         }
 
-        if (!HasSet(0))
+        if (!HasSet(0)) 
             prefix = "REROLL_THE_ANCIENTS.DEFAULT.complain.";
         var count = 0;
         while (HasSet(count))
@@ -67,6 +67,8 @@ internal partial class AncientComplaint : Control
             if (text == null)
                 break;
 
+            // Supply ancient localized name in case people want to use it in text.
+            text.Add("Ancient", departed.Title.GetFormattedText());
             var line = NAncientDialogueLine.Create(new AncientDialogueLine("")
             {
                 LineText = text,
