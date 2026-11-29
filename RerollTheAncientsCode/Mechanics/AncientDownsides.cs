@@ -70,7 +70,7 @@ public static class AncientDownsides
 
         // Orobas
         [ModelDb.GetId<Orobas>()] = new AncientDownside(
-            () => new LocString("static_hover_tips", "REROLL_THE_ANCIENTS-OROBAS.description").GetFormattedText(),
+            () => ModelDb.Relic<IntenseCuriosity>().DynamicDescription.GetFormattedText(),
             IntenseCuriosity.Obtain)
     };
 
