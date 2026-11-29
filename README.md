@@ -15,6 +15,8 @@ In multiplayer, you vote on what you want to do by either selecting the reroll b
 - Tezcatara: Downgrades up to 3 random upgraded cards for your next combat.
 - Pael: You must Rest at the next campfire immediately before a boss.
 
+The general idea of balance for a downside is that it should be rather mild, as to not discourage rerolling. Basically a minor annoyance for 1-2 combats or a very minor permanent downside.
+
 ## Modded ancients compatibility
 
 Call `ModCompatDownside.RegisterDownside` with your ancient's event model ID, a function that returns the downside's description, and a function that applies the downside to the player. You can also supply extra hover tips.
