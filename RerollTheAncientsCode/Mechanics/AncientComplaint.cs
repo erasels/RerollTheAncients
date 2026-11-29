@@ -31,6 +31,7 @@ internal partial class AncientComplaint : Control
 
         // Use the shared complaint if the ancient doesn't have one of its own.
         var prefix = $"REROLL_THE_ANCIENTS.{departed.Id.Entry}.complain.";
+        var ancientName = departed.Title.GetFormattedText();
 
         bool HasSet(int index)
         {
@@ -68,7 +69,7 @@ internal partial class AncientComplaint : Control
                 break;
 
             // Supply ancient localized name in case people want to use it in text.
-            text.Add("Ancient", departed.Title.GetFormattedText());
+            text.Add("Ancient", ancientName);
             var line = NAncientDialogueLine.Create(new AncientDialogueLine("")
             {
                 LineText = text,
