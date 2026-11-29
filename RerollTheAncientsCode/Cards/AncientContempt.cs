@@ -17,7 +17,7 @@ namespace RerollTheAncients.RerollTheAncientsCode.Cards;
 public sealed class AncientContempt() : CustomCardModel(-1, CardType.Curse, CardRarity.Curse, TargetType.None)
 {
     private const int Duration = 2;
-    private const string Background = "res://RerollTheAncients/contempt_background.png";
+    private const string Background = "res://RerollTheAncients/curse_background.png";
     private static readonly Dictionary<ModelId, Texture2D> Portraits = new();
     private int _combatsSeen;
 
@@ -78,7 +78,7 @@ public sealed class AncientContempt() : CustomCardModel(-1, CardType.Curse, Card
         }
     }
 
-    // Gets the name of the ancient and adds *'s Contempt to it, if it's too long, it just says Ancient. 
+    // Gets the name of the ancient and adds *'s Attention to it, if it's too long, it just says Ancient. 
     internal static string TitleFor(AncientEventModel? ancient)
     {
         var name = ancient?.Title.GetFormattedText();
