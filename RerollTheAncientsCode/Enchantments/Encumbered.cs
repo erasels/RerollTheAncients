@@ -9,7 +9,7 @@ namespace RerollTheAncients.RerollTheAncientsCode.Enchantments;
 
 public sealed class Encumbered : CustomEnchantmentModel
 {
-    protected override string CustomIconPath => ModelDb.Enchantment<Steady>().IconPath;
+    protected override string CustomIconPath => "res://RerollTheAncients/encumbered.png";
 
     public override bool CanEnchant(CardModel card) => base.CanEnchant(card) && (card.GainsBlock || card.Type == CardType.Attack);
 
