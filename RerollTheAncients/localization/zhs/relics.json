@@ -1,4 +1,7 @@
 {
+  "REROLLTHEANCIENTS-LINGERING_WEAKNESS.title": "余弱未消",
+  "REROLLTHEANCIENTS-LINGERING_WEAKNESS.description": "失去[blue]{MaxHp}[/blue]点最大生命值。",
+  "REROLLTHEANCIENTS-LINGERING_WEAKNESS.flavor": "这次重塑你的过程有点粗糙。",
   "REROLLTHEANCIENTS-DEAD_WEIGHT.title": "累赘",
   "REROLLTHEANCIENTS-DEAD_WEIGHT.description": "随机使一张能造成伤害或获得[gold]格挡[/gold]的牌获得[purple]负重[/purple]附魔。",
   "REROLLTHEANCIENTS-DEAD_WEIGHT.flavor": "达弗说，这东西总有一天用得上。",

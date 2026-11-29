@@ -30,6 +30,11 @@ public static class AncientDownsides
     // List of base game ancients.
     private static readonly Dictionary<ModelId, AncientDownside> Downsides = new()
     {
+        // Neow
+        [ModelDb.GetId<Neow>()] = new AncientDownside(
+            () => ModelDb.Relic<LingeringWeakness>().DynamicDescription.GetFormattedText(),
+            RelicCmd.Obtain<LingeringWeakness>),
+
         // Darv
         [ModelDb.GetId<Darv>()] = new AncientDownside(
             () => ModelDb.Relic<DeadWeight>().Description.GetFormattedText(),

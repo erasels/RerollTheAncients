@@ -1,4 +1,7 @@
 {
+  "REROLLTHEANCIENTS-LINGERING_WEAKNESS.title": "Lingering Weakness",
+  "REROLLTHEANCIENTS-LINGERING_WEAKNESS.description": "Lose [blue]{MaxHp}[/blue] Max HP.",
+  "REROLLTHEANCIENTS-LINGERING_WEAKNESS.flavor": "Your remaking was a little rougher this time.",
   "REROLLTHEANCIENTS-DEAD_WEIGHT.title": "Dead Weight",
   "REROLLTHEANCIENTS-DEAD_WEIGHT.description": "Enchant a random card with [purple]Encumbered[/purple].",
   "REROLLTHEANCIENTS-DEAD_WEIGHT.flavor": "Darv offloaded this on you.",
