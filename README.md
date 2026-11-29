@@ -19,7 +19,7 @@ In multiplayer, you vote on what you want to do by either selecting the reroll b
 
 Call `ModCompatDownside.RegisterDownside` with your ancient's event model ID, a function that returns the downside's description, and a function that applies the downside to the player. You can also supply extra hover tips.
 
-This patch registers a Circlet downside when the mod is loaded. Replace `MyAncient`.
+This patch registers a Circlet downside when the mod is loaded. Replace `MyAncient` with yours.
 
 ```csharp
 [HarmonyPatch(typeof(ModelDb), nameof(ModelDb.Init))]
@@ -41,6 +41,16 @@ internal static class RegisterAncientDownsidePatch
 ```
 
 Pass `null` as the fourth argument for a downside without extra hover tips.
+
+To add custom dialogue (complaints) when they get rerolled, you simply need to define strings like these in your `events.json`:
+```
+"REROLL_THE_ANCIENTS.MYACNIENTID.complain.0-0.ancient": "[thinky_dots]Be careful. I may have dripped on you...[/thinky_dots]",
+"REROLL_THE_ANCIENTS.MYACNIENTID.complain.0-1.char": "[i]Pael drifts off, and you leave without waking him.[/i]",
+"REROLL_THE_ANCIENTS.MYACNIENTID.complain.1-0.ancient": "[thinky_dots]Was it something I said? Or just the wax...?[/thinky_dots]",
+```
+This mostly follows the syntax of base game ancient dialogue. The first number in `0-0` represents a different possible set of dialogue, one will be rolled randomly each time.
+The second number is the index within the sequence of that dialogue. So `1-2` would be the second set of dialogue with this being the third message within it.
+The ending `.ancient` or `.char` decide whom the dialogue bubble is assigned to.
 
 ## Deprecated
 

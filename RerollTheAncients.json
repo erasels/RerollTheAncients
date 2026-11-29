@@ -1,14 +1,14 @@
-{
+﻿{
   "id": "RerollTheAncients",
   "name": "Reroll The Ancients",
   "author": "erasels",
   "description": "Reroll an Ancient once per act in exchange for a downside determined by the Ancient you leave.",
-  "version": "v0.2.0",
+  "version": "v0.3.0",
   "min_game_version": "0.113.0",
   "has_pck": true,
   "has_dll": true,
   "dependencies": [
-    {"id": "BaseLib", "min_version": "3.4.8"}
+    {"id": "BaseLib", "min_version": "3.4.9"}
   ],
   "affects_gameplay": true
 }
