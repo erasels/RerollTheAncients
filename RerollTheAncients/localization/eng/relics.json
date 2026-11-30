@@ -6,7 +6,7 @@
   "REROLLTHEANCIENTS-DEAD_WEIGHT.description": "Enchant a random card with [purple]Encumbered[/purple].",
   "REROLLTHEANCIENTS-DEAD_WEIGHT.flavor": "Darv offloaded this on you.",
   "REROLLTHEANCIENTS-STICKY_RESIDUE.title": "Sticky Residue",
-  "REROLLTHEANCIENTS-STICKY_RESIDUE.description": "You must [gold]Rest[/gold] at the next campfire immediately before a boss.",
+  "REROLLTHEANCIENTS-STICKY_RESIDUE.description": "You may only [gold]Rest[/gold] at the next campfire immediately before a boss.",
   "REROLLTHEANCIENTS-STICKY_RESIDUE.flavor": "Sticky fingers were never this annoying before.",
   "REROLLTHEANCIENTS-LAST_COIN.title": "Last Coin",
   "REROLLTHEANCIENTS-LAST_COIN.description": "Your next combat drops only [blue]1[/blue] Gold.",
