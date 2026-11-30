@@ -43,14 +43,14 @@ public sealed class StickyResidue : CustomRelicModel
     }
 }
 
-// Filter the finished list so options added by other relics are covered too.
+// Filter after all Generate postfixes have added their options.
 [HarmonyPatch(typeof(RestSiteOption), nameof(RestSiteOption.Generate))]
 internal static class ForcedPreBossRestPatch
 {
-    [HarmonyPostfix]
-    private static void Postfix(Player player, List<RestSiteOption> __result)
+    [HarmonyFinalizer]
+    private static void Finalizer(Player player, List<RestSiteOption> __result, Exception? __exception)
     {
-        if (!player.Relics.OfType<StickyResidue>().Any(relic => relic.RequiresRest()))
+        if (__exception != null || !player.Relics.OfType<StickyResidue>().Any(relic => relic.RequiresRest()))
             return;
 
         var rest = __result.OfType<HealRestSiteOption>().FirstOrDefault() ?? new HealRestSiteOption(player);
