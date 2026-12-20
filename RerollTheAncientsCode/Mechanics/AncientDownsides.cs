@@ -98,6 +98,14 @@ public static class AncientDownsides
             var curse = (AncientContempt)player.RunState.CreateCard(ModelDb.Card<AncientContempt>(), player);
             curse.AncientEntry = ancientId.Entry;
             CardCmd.PreviewCardPileAdd(await CardPileCmd.Add(curse, PileType.Deck));
-        });
+        })
+        {
+            GetHoverTips = () =>
+            {
+                var preview = (AncientContempt)ModelDb.Card<AncientContempt>().MutableClone();
+                preview.AncientEntry = ancientId.Entry;
+                return [HoverTipFactory.FromCard(preview)];
+            }
+        };
     }
 }
